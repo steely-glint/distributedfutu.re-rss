@@ -68,6 +68,7 @@
                 <h5 class="card-title podcast-title">
                     <xsl:value-of select="title"/>
                 </h5>
+                <h6><xsl:value-of select="date"/></h6>
                 <p class="card-text podcast-description">
                     <xsl:value-of select="description"/>
                 </p>
