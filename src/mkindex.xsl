@@ -104,12 +104,24 @@
                         </a>
                         <xsl:if test="transcriber">
                         <xsl:text> (by </xsl:text>
-                        <a> 
-                            <xsl:attribute name="href">
-			       https://www.linkedin.com/in/beatrice-sulwe-5592b2305/
-                            </xsl:attribute>
-				Beatrice Sulwe
-                        </a>
+                            <xsl:choose>
+                             <xsl:when test="transcriberUrl">
+				<a> 
+                            	<xsl:attribute name="href">
+			      	<xsl:value-of select="transcriberUrl"/> 
+                            	</xsl:attribute>
+			      	<xsl:value-of select="transcriber"/>                
+                        	</a>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <a>
+                            	<xsl:attribute name="href">
+				<xsl:text>https://www.linkedin.com/in/beatrice-sulwe-5592b2305/</xsl:text>
+                            	</xsl:attribute>
+				<xsl:text>Beatrice Sulwe</xsl:text>
+                        	</a>
+                            </xsl:otherwise>
+                          </xsl:choose>
                         <xsl:text>)</xsl:text>
                         </xsl:if>
                         
